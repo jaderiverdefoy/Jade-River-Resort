@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "@/lib/content";
 import { getRooms } from "@/lib/cmsContent";
-import { formatPrice } from "@/lib/utils";
 import { JsonLd, breadcrumb } from "@/lib/schema";
 import RoomHero from "@/components/rooms/RoomHero";
 
@@ -58,7 +57,7 @@ export default async function RoomPage({
 
   const others = rooms.filter((r) => r.slug !== room.slug);
   const waText = encodeURIComponent(
-    `Hello Jade River Resort, I would like to enquire about the ${room.name} (${formatPrice(room.price)} per night).`,
+    `Hello Jade River Resort, I would like to enquire about the ${room.name}.`,
   );
 
   return (
@@ -87,13 +86,6 @@ export default async function RoomPage({
               "@type": "LodgingBusiness",
               name: site.name,
               address: site.address,
-            },
-            offers: {
-              "@type": "Offer",
-              price: room.price,
-              priceCurrency: "INR",
-              availability: "https://schema.org/InStock",
-              url: `${site.url}/rooms/${room.slug}`,
             },
           },
         ]}
@@ -160,9 +152,9 @@ export default async function RoomPage({
               style={{ ["--reveal-delay" as string]: "120ms" }}
             >
               <p className="eyebrow text-ink/65">Reserve directly</p>
-              <p className="mt-4 font-display text-[2.4rem] leading-none">{formatPrice(room.price)}</p>
+              <p className="mt-4 font-display text-[1.7rem] leading-tight">{room.count}</p>
               <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-ink/65">
-                per night · inclusive of taxes as confirmed
+                Direct booking only
               </p>
 
               <Link
@@ -251,7 +243,7 @@ export default async function RoomPage({
                     {other.name}
                   </h3>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/65">
-                    From {formatPrice(other.price)} / night
+                    {other.count} · Direct booking
                   </p>
                 </div>
                 <span className="text-2xl">→</span>

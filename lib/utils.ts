@@ -21,13 +21,6 @@ const NUMBER_WORDS = [
 /** 13 → "Thirteen". Falls back to the numeral above twenty. */
 export const numberWord = (n: number) => NUMBER_WORDS[n] ?? String(n);
 
-export const formatPrice = (n: number) =>
-  new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(n);
-
 export const mapsHref = `https://www.google.com/maps/dir/?api=1&destination=${site.coords.replace(/\s/g, "")}`;
 
 export const slugify = (s: string) =>

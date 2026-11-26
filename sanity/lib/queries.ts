@@ -85,7 +85,6 @@ export const roomsQuery = groq`
     short,
     units,
     countLabel,
-    price,
     description,
     long,
     note,

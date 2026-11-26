@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { site } from "@/lib/content";
 
 const explore = [
@@ -23,7 +24,17 @@ export default function SiteFooter() {
       <div className="shell pt-20 pb-8 md:pt-28">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-6" data-reveal>
-            <span className="eyebrow text-paper/65">Jade River Resort</span>
+            <div className="flex items-center gap-3">
+              <span className="eyebrow text-paper/80">Jade River Resort by</span>
+              <Image
+                src="/images/jade/logo-defoy.png"
+                alt="Defoy"
+                title="Defoy"
+                width={480}
+                height={430}
+                className="h-8 w-auto -translate-y-1 md:h-9"
+              />
+            </div>
             <p className="mt-6 max-w-[20ch] font-display text-[clamp(2rem,3.9vw,3.7rem)] leading-[0.98] tracking-[-0.04em]">
               Life, slowed by the <em>river.</em>
             </p>

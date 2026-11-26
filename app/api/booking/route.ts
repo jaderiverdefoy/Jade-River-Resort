@@ -1,7 +1,6 @@
 import type { NextRequest } from "next/server";
 import { getRooms } from "@/lib/cmsContent";
 import { site } from "@/lib/content";
-import { formatPrice } from "@/lib/utils";
 
 export const runtime = "nodejs";
 
@@ -151,12 +150,11 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Room naming for the lead email: the contact form uses the CMS room name
-  // + price; the homepage popup no longer asks for a room, so the team
-  // confirms it in the reply.
+  // Room naming for the lead email: the contact form sends the CMS room name;
+  // the homepage popup no longer asks for a room, so the team confirms it in
+  // the reply. Rates are not shown on the site and are confirmed on reply.
   let roomName = "Not specified";
   let roomSlugForPayload = "";
-  let nightlyRate = "";
   let guests = "2";
 
   if (!isPopup) {
@@ -170,7 +168,6 @@ export async function POST(request: NextRequest) {
     }
     roomName = room.name;
     roomSlugForPayload = room.slug;
-    nightlyRate = formatPrice(room.price);
     guests = text(input.guests, 40) || "2";
   } else if (roomCategory) {
     // Backwards compatibility for an older popup payload that still sent a
@@ -208,7 +205,7 @@ export async function POST(request: NextRequest) {
         phone,
         room: roomName,
         roomSlug: roomSlugForPayload,
-        nightlyRate,
+        nightlyRate: "",
         form: isPopup ? "popup" : "contact",
         checkin,
         checkout,

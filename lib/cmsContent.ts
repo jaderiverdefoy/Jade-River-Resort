@@ -89,7 +89,6 @@ function mapRoom(room: SanityRoom): Room {
     short: room.short,
     count: room.countLabel?.trim() || `${units} ${units === 1 ? "room" : "rooms"}`,
     units,
-    price: room.price,
     description: room.description,
     long: room.long,
     note: room.note,

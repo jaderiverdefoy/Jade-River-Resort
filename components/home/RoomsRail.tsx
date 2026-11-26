@@ -11,7 +11,7 @@ import {
   useTransform,
 } from "framer-motion";
 import type { Room } from "@/lib/content";
-import { formatPrice, numberWord } from "@/lib/utils";
+import { numberWord } from "@/lib/utils";
 import TiltCard from "@/components/ui/TiltCard";
 
 function RoomCard({ room, index }: { room: Room; index: number }) {
@@ -49,7 +49,7 @@ function RoomCard({ room, index }: { room: Room; index: number }) {
           </div>
         </div>
 
-        <div className="flex items-start justify-between gap-4 pt-5">
+        <div className="flex items-start gap-4 pt-5">
           <div>
             <div className="flex items-baseline gap-3">
               <span className="num text-paper/65">0{index + 1}</span>
@@ -61,10 +61,6 @@ function RoomCard({ room, index }: { room: Room; index: number }) {
               {room.description}
             </p>
           </div>
-          <p className="shrink-0 whitespace-nowrap pt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-paper/70">
-            {formatPrice(room.price)}
-            <span className="block text-right text-[8px] text-paper/65">per night</span>
-          </p>
         </div>
       </Link>
     </TiltCard>

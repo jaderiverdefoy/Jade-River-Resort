@@ -48,7 +48,6 @@ export type SanityRoom = {
   short: string;
   units?: number;
   countLabel?: string;
-  price: number;
   description: string;
   long: string;
   note: string;

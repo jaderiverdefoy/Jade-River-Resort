@@ -94,7 +94,6 @@ function buildJsonLd(roomsTotal: number) {
     url: "https://jaderiverresort.defoy.in",
     telephone: "+919541898820",
     email: "jaderiverresort@defoy.in",
-    priceRange: "₹6,000 – ₹13,000",
     numberOfRooms: roomsTotal,
     parentOrganization: { "@type": "Organization", name: "Defoy Hotels & Resorts" },
     address: {

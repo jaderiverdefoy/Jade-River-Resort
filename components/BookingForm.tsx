@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { site, type Room } from "@/lib/content";
-import { formatPrice } from "@/lib/utils";
 
 /**
  * Room preselection happens via the URL *fragment* —
@@ -73,7 +72,7 @@ export default function BookingForm({
     const lines = [
       `Hello Jade River Resort, I would like to enquire about a stay.`,
       ``,
-      `Room: ${selected.name} (${formatPrice(selected.price)} / night)`,
+      `Room: ${selected.name}`,
       name ? `Name: ${name}` : null,
       checkin ? `Check-in: ${checkin}` : null,
       checkout ? `Check-out: ${checkout}` : null,
@@ -193,7 +192,7 @@ export default function BookingForm({
           {rooms.map((r) => (
             <label
               key={r.slug}
-              className={`group flex cursor-pointer items-center justify-between gap-4 border px-4 py-4 transition-colors duration-300 ${
+              className={`group flex cursor-pointer items-center gap-4 border px-4 py-4 transition-colors duration-300 ${
                 room === r.slug
                   ? "border-ink bg-forest text-paper"
                   : "border-line hover:border-ink/40"
@@ -229,9 +228,6 @@ export default function BookingForm({
                     {r.count} · {r.bestFor}
                   </span>
                 </span>
-              </span>
-              <span className="whitespace-nowrap font-mono text-[10px] tracking-[0.08em]">
-                {formatPrice(r.price)}
               </span>
             </label>
           ))}

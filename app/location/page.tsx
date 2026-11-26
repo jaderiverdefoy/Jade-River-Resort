@@ -15,11 +15,14 @@ export const metadata = pageMeta({
 const nearby = [
   {
     name: "Aru Valley",
-    note: "Meadows and a quiet road",
-    href: "/post/a-slow-guide-to-aru-valley2",
+    note: "35 min · meadows",
+    href: "/post/aru-valley-kashmir",
   },
-  { name: "Betaab Valley", note: "The river bend", href: "/post" },
-  { name: "Chandanwari", note: "The road toward Amarnath", href: "/post" },
+  { name: "Betaab Valley", note: "25 min · riverside", href: "/post" },
+  { name: "Chandanwari", note: "40 min · snow point", href: "/post" },
+  { name: "Baisaran", note: "20 min · pine meadow", href: "/post" },
+  { name: "Lidderwat", note: "2 hr · trek start", href: "/post" },
+  { name: "Pahalgam Market", note: "10 min · town", href: "/post" },
 ];
 
 export default function LocationPage() {

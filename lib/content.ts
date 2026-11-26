@@ -56,7 +56,6 @@ export type Room = {
   count: string;
   /** How many identical rooms of this type exist. Used for the site total. */
   units?: number;
-  price: number;
   description: string;
   long: string;
   image: string;
@@ -76,7 +75,6 @@ export const rooms: Room[] = [
     short: "Balcony",
     count: "9 rooms",
     units: 9,
-    price: 6000,
     description:
       "A private balcony, a low chair, and the sound of water finding its way through stone.",
     long:
@@ -101,7 +99,7 @@ export const rooms: Room[] = [
     note:
       "Nine balcony rooms sit along the side of the building closest to the river, so the Lidder does the waking up. Each keeps the same bones — the walnut bed, the reading chair, the blackout curtains that actually hold — and the same broad view of the valley doing whatever the weather decides. Mornings here tend to start slowly, and lunch tends to run long, because the balcony is the best seat in the house and nobody is in a hurry to give it up.",
     metaDescription:
-      "A private balcony over the Lidder, from ₹6,000 a night. Pahalgam, Kashmir. Direct booking only.",
+      "A private balcony over the Lidder in Pahalgam, Kashmir. Direct booking only.",
   },
   {
     slug: "executive-suite",
@@ -109,7 +107,6 @@ export const rooms: Room[] = [
     short: "Suite",
     count: "2 suites",
     units: 2,
-    price: 8000,
     description:
       "More room to do nothing. A wide living space, a king bed, and a bathroom built for long baths.",
     long:
@@ -136,7 +133,7 @@ export const rooms: Room[] = [
     note:
       "The two suites sit at the quiet end of the property, where the pine forest comes closest to the building. Each has a genuine living room — not a corner with a chair, but a full second room with a sofa, a low table and somewhere to leave a camera. The bedroom closes off completely, the bathroom was built for long baths after a long drive, and suite guests are usually first to hear that a bonfire has been lit on the lawn. Most anniversaries and honeymoons that pass through the valley end up booked here.",
     metaDescription:
-      "A wide living room, a king bed and a long-bath bathroom. From ₹8,000 a night. Direct booking.",
+      "A wide living room, a king bed and a long-bath bathroom. Direct booking.",
   },
   {
     slug: "executive-duplex-family-room",
@@ -144,7 +141,6 @@ export const rooms: Room[] = [
     short: "Duplex",
     count: "2 rooms",
     units: 2,
-    price: 13000,
     description:
       "Two levels. The children take the upper floor, and you take the quiet one.",
     long:
@@ -172,7 +168,7 @@ export const rooms: Room[] = [
     note:
       "The duplex is the room we built for families who travel together and also want a full night of sleep. Upstairs belongs to the children — a bedroom, a small living space and the novelty of stairs — and downstairs is the adults’ bedroom, the usual walnut bed, and immediate access to the lawn. Longer stays work particularly well in the duplex: supermarket runs, half-days at Aru, naps that nobody apologises for, and the river ten steps from the front door.",
     metaDescription:
-      "Two levels — children upstairs, a quiet floor for you. From ₹13,000 a night. Direct booking.",
+      "Two levels — children upstairs, a quiet floor for you. Direct booking.",
   },
 ];
 
@@ -334,10 +330,6 @@ export const faqs = [
   {
     q: "How many rooms does Jade River Resort have?",
     a: "Thirteen. There are nine Premium Balcony Rooms, two Executive Suites, and two Executive Duplex Family Rooms. The property is intentionally small so every guest gets personal attention.",
-  },
-  {
-    q: "What are the room rates?",
-    a: "Rooms start at ₹6,000 per night for a Premium Balcony Room, ₹8,000 per night for an Executive Suite, and ₹13,000 per night for an Executive Duplex Family Room. Rates are confirmed at the time of booking.",
   },
   {
     q: "How do I book a stay?",

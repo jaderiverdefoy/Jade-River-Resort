@@ -205,102 +205,109 @@ export default function BookingPopup() {
         }}
       />
 
-      <div className="popup-scroll relative max-h-[calc(100svh-2rem)] w-full max-w-[26rem] overflow-y-auto rounded-md border border-walnut/40 bg-paper shadow-[0_30px_80px_rgba(20,24,21,0.5)] sm:max-h-[90svh] sm:max-w-[27rem]">
+      <div className="popup-scroll relative max-h-[calc(100svh-2rem)] w-full max-w-[24rem] overflow-y-auto rounded-md border border-walnut/40 bg-paper shadow-[0_30px_80px_rgba(20,24,21,0.5)]">
         <button
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close"
-          className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center border border-line text-ink/65 transition-colors hover:border-ink hover:text-ink"
+          className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center border border-ink/45 text-ink/65 transition-colors hover:border-ink hover:text-ink"
         >
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
             <path d="M2 2 12 12M12 2 2 12" stroke="currentColor" strokeWidth="1.4" />
           </svg>
         </button>
 
-        <div className="px-4 pb-5 pt-4 short:py-4 micro:py-3 sm:px-6 sm:py-6">
-          <p className="eyebrow text-ink/65 micro:hidden">Book direct</p>
-          <h2 className="mt-1 font-display text-[clamp(1.2rem,2.2vw,1.5rem)] leading-[1.05] tracking-[-0.03em] micro:hidden">
+        <div className="px-5 pb-6 pt-6 sm:px-7">
+          <p className="eyebrow text-ink/65">Book direct</p>
+          <h2 className="mt-1 font-display text-[clamp(1.3rem,2.2vw,1.6rem)] font-bold leading-[1.05] tracking-[-0.03em]">
             Book your stay.
           </h2>
 
-          <form className="mt-3 grid gap-3 short:gap-2" onSubmit={submit} noValidate>
-            <div className="grid gap-3 short:gap-2">
-              <Field
-                label={<>01 — Your name <span className="text-clay">*</span></>}
-                htmlFor="popup-name"
-                error={errors.name}
-              >
-                <input
-                  ref={nameRef}
-                  id="popup-name"
-                  name="name"
-                  value={name}
-                  onChange={(e) => {
-                    setName(e.target.value);
-                    if (errors.name) setErrors({ ...errors, name: undefined });
-                  }}
-                  placeholder="Full name"
-                  autoComplete="name"
-                  aria-invalid={Boolean(errors.name)}
-                  required
-                  className="w-full bg-transparent py-2 text-[0.95rem] outline-none placeholder:text-ink/65 short:py-1.5"
-                />
-              </Field>
+          <form className="mt-5 grid gap-4" onSubmit={submit} noValidate>
+            <Field label="Full name" htmlFor="popup-name" error={errors.name}>
+              <input
+                ref={nameRef}
+                id="popup-name"
+                name="name"
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (errors.name) setErrors({ ...errors, name: undefined });
+                }}
+                placeholder="Full name"
+                autoComplete="name"
+                maxLength={80}
+                aria-invalid={Boolean(errors.name)}
+                required
+                className="w-full bg-transparent py-2 text-[0.95rem] outline-none placeholder:text-ink/50"
+              />
+            </Field>
 
-              <Field
-                label={<>02 — Phone <span className="text-clay">*</span></>}
-                htmlFor="popup-phone"
-                error={errors.phone}
-              >
-                <input
-                  id="popup-phone"
-                  name="phone"
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => {
-                    setPhone(e.target.value);
-                    if (errors.phone) setErrors({ ...errors, phone: undefined });
-                  }}
-                  placeholder="+91 98765 43210"
-                  autoComplete="tel"
-                  aria-invalid={Boolean(errors.phone)}
-                  required
-                  className="w-full bg-transparent py-2 text-[0.95rem] outline-none placeholder:text-ink/65 short:py-1.5"
-                />
-              </Field>
+            <Field
+              label="Phone"
+              htmlFor="popup-phone"
+              error={errors.phone}
+              prefix="+91"
+            >
+              <input
+                id="popup-phone"
+                name="phone"
+                type="tel"
+                inputMode="numeric"
+                value={phone}
+                onChange={(e) => {
+                  setPhone(e.target.value);
+                  if (errors.phone) setErrors({ ...errors, phone: undefined });
+                }}
+                placeholder="98765 43210"
+                autoComplete="tel-national"
+                maxLength={14}
+                aria-invalid={Boolean(errors.phone)}
+                required
+                className="w-full bg-transparent py-2 text-[0.95rem] outline-none placeholder:text-ink/50"
+              />
+            </Field>
 
-              <Field
-                label="03 — Email"
-                htmlFor="popup-email"
-                error={errors.email}
-              >
-                <input
-                  id="popup-email"
-                  name="email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (errors.email) setErrors({ ...errors, email: undefined });
-                  }}
-                  placeholder="you@example.com"
-                  autoComplete="email"
-                  aria-invalid={Boolean(errors.email)}
-                  className="w-full bg-transparent py-2 text-[0.95rem] outline-none placeholder:text-ink/65 short:py-1.5"
-                />
-              </Field>
+            <Field label="Email" htmlFor="popup-email" error={errors.email}>
+              <input
+                id="popup-email"
+                name="email"
+                type="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (errors.email) setErrors({ ...errors, email: undefined });
+                }}
+                placeholder="you@example.com"
+                autoComplete="email"
+                maxLength={160}
+                aria-invalid={Boolean(errors.email)}
+                className="w-full bg-transparent py-2 text-[0.95rem] outline-none placeholder:text-ink/50"
+              />
+            </Field>
 
-              <Field label="04 — Travel date" htmlFor="popup-travel-date">
+            <Field label="Travel date" htmlFor="popup-travel-date">
+              <div className="relative w-full">
                 <input
                   id="popup-travel-date"
                   name="checkin"
                   type="date"
                   value={travelDate}
                   onChange={(e) => setTravelDate(e.target.value)}
-                  className="w-full bg-transparent py-2 text-[0.95rem] outline-none short:py-1.5"
+                  className={`w-full bg-transparent py-2 text-[0.95rem] outline-none ${
+                    travelDate ? "" : "date-empty"
+                  }`}
                 />
-              </Field>
-            </div>
+                {!travelDate && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-[0.95rem] text-ink/50 md:hidden"
+                  >
+                    Add a date
+                  </span>
+                )}
+              </div>
+            </Field>
 
             {/* Honeypot */}
             <div className="hidden" aria-hidden="true">
@@ -316,35 +323,39 @@ export default function BookingPopup() {
             </div>
 
             {error ? (
-              <p role="alert" className="border border-clay/40 bg-clay/5 px-4 py-3 text-[0.9rem] leading-relaxed text-ink">
+              <p
+                role="alert"
+                className="border border-clay/40 bg-clay/5 px-4 py-3 text-[0.9rem] leading-relaxed text-ink"
+              >
                 {error}{" "}
-                <a href={waHref} target="_blank" rel="noopener noreferrer" className="link-line text-walnut">
-                  Send it on WhatsApp instead →
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-line text-walnut"
+                >
+                  Send on WhatsApp instead →
                 </a>
               </p>
             ) : null}
 
-            <div className="flex flex-wrap items-center gap-3 border-t border-line pt-3 short:pt-3 sm:gap-4 sm:pt-4">
+            <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
               <button
                 type="submit"
-                className="btn btn-clay short:py-3 micro:py-2 disabled:opacity-60"
+                className="btn btn-clay w-full justify-center disabled:opacity-60"
                 disabled={sending}
               >
                 {sending ? "Sending…" : "Send booking request"}
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="arrow-static">
-                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" strokeWidth="1.2" />
-                </svg>
               </button>
               <a
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-line font-mono text-[10px] uppercase tracking-[0.2em]"
+                className="link-line w-full text-center font-mono text-[10px] uppercase tracking-[0.2em]"
               >
                 Or send on WhatsApp
               </a>
             </div>
-
           </form>
         </div>
       </div>
@@ -357,26 +368,35 @@ function Field({
   htmlFor,
   children,
   error,
+  prefix,
 }: {
-  label: React.ReactNode;
+  label: string;
   htmlFor: string;
   children: React.ReactNode;
   error?: string;
+  prefix?: string;
 }) {
   return (
     <div
-      className={`group border-b pb-1 ${
-        error ? "border-clay" : "border-line focus-within:border-clay"
+      className={`border px-3 pb-2 pt-2 ${
+        error ? "border-clay" : "border-ink/45 focus-within:border-clay"
       }`}
     >
-      <label htmlFor={htmlFor} className="eyebrow block text-ink/65">
+      <label htmlFor={htmlFor} className="sr-only">
         {label}
       </label>
-      {children}
+      <div className="flex items-center gap-2">
+        {prefix ? (
+          <span aria-hidden="true" className="select-none text-[0.95rem] text-ink/60">
+            {prefix}
+          </span>
+        ) : null}
+        {children}
+      </div>
       {error ? (
-        <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-clay">
+        <span role="alert" className="block text-[0.7rem] text-clay">
           {error}
-        </p>
+        </span>
       ) : null}
     </div>
   );

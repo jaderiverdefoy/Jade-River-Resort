@@ -6,26 +6,47 @@ import {
   motion,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
 } from "framer-motion";
 import { site } from "@/lib/content";
 import { mapsHref } from "@/lib/utils";
 import Magnetic from "@/components/ui/Magnetic";
 
-const attractions = ["Aru Valley", "Betaab Valley", "Chandanwari"];
+const attractions = [
+  { name: "Aru Valley", note: "35 min · meadows" },
+  { name: "Betaab Valley", note: "25 min · riverside" },
+  { name: "Chandanwari", note: "40 min · snow point" },
+  { name: "Baisaran", note: "20 min · pine meadow" },
+  { name: "Lidderwat", note: "2 hr · trek start" },
+  { name: "Pahalgam Market", note: "10 min · town" },
+];
 
 export default function LocationSection() {
   const ref = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start 85%", "end 55%"],
+    offset: ["start 78%", "end 45%"],
   });
-  const draw = useSpring(scrollYProgress, { stiffness: 80, damping: 24 });
+  // The route line tracks the whole section, so it starts drawing as the
+  // section comes into view and is fully drawn by the time the section's
+  // centre passes the middle of the viewport — halfway through the section —
+  // so the line always reaches Jade River in time.
+  const { scrollYProgress: routeProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 90%", "center 55%"],
+  });
+  const mapRotateX = useTransform(scrollYProgress, [0, 0.5, 1], [2.5, 0, -1.5]);
+  const mapRotateY = useTransform(scrollYProgress, [0, 0.5, 1], [-2, 0, 2]);
+  const mapScale = useTransform(scrollYProgress, [0, 1], [0.965, 1]);
 
   return (
-    <section className="relative py-20 md:py-32" aria-labelledby="location-heading">
+    <section
+      ref={sectionRef}
+      className="relative py-20 md:py-32"
+      aria-labelledby="location-heading"
+    >
       <div className="shell">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
@@ -89,19 +110,20 @@ export default function LocationSection() {
           </div>
 
           <div className="md:col-span-6 md:col-start-7" ref={ref}>
-            <div
+            <motion.div
               className="relative overflow-hidden border border-line bg-paper-2 p-4 md:p-6"
-              data-reveal="zoom"
+              style={
+                reduce
+                  ? undefined
+                  : {
+                      rotateX: mapRotateX,
+                      rotateY: mapRotateY,
+                      scale: mapScale,
+                      transformPerspective: 1600,
+                      transformOrigin: "center center",
+                    }
+              }
             >
-              <div className="flex items-center justify-between pb-4">
-                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink/65">
-                  Route sketch
-                </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink/65">
-                  Not to scale
-                </span>
-              </div>
-
               <svg
                 viewBox="0 0 560 520"
                 className="w-full"
@@ -129,7 +151,7 @@ export default function LocationSection() {
                 />
 
                 <path
-                  d="M70 430 C 150 395, 165 340, 250 318 S 365 285, 410 230"
+                  d="M70 430 C 150 395, 165 340, 250 318 S 365 285, 410 230 S 428 214, 438 206"
                   stroke="#201B17"
                   strokeOpacity="0.18"
                   strokeWidth="1"
@@ -137,45 +159,18 @@ export default function LocationSection() {
                 />
 
                 <motion.path
-                  d="M70 430 C 150 395, 165 340, 250 318 S 365 285, 410 230"
+                  d="M70 430 C 150 395, 165 340, 250 318 S 365 285, 410 230 S 428 214, 438 206"
                   stroke="#A87850"
                   strokeWidth="1.6"
-                  style={{ pathLength: reduce ? 1 : draw }}
-                />
-
-                {/* Pahalgam town boundary — the resort sits inside it */}
-                <circle
-                  cx="410"
-                  cy="230"
-                  r="54"
-                  stroke="#201B17"
-                  strokeOpacity="0.22"
-                  strokeDasharray="2 6"
-                />
-                <path
-                  d="M410 230 L438 206"
-                  stroke="#A87850"
-                  strokeWidth="1.2"
-                  strokeDasharray="2 4"
+                  style={{ pathLength: reduce ? 1 : routeProgress }}
                 />
 
                 <circle cx="70" cy="430" r="4" fill="#201B17" />
                 <circle cx="70" cy="430" r="11" stroke="#201B17" strokeOpacity="0.2" />
 
-                <circle cx="410" cy="230" r="4" fill="#201B17" />
-                <circle cx="410" cy="230" r="11" stroke="#201B17" strokeOpacity="0.2" />
-
-                <circle cx="438" cy="206" r="5" fill="#A87850" />
-                <motion.circle
-                  cx="438"
-                  cy="206"
-                  r="10"
-                  stroke="#A87850"
-                  strokeOpacity="0.5"
-                  initial={false}
-                  animate={reduce ? {} : { r: [10, 24], opacity: [0.6, 0] }}
-                  transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
-                />
+                {/* Jade River: one small ring around a single point. */}
+                <circle cx="438" cy="206" r="9" stroke="#A87850" strokeOpacity="0.35" />
+                <circle cx="438" cy="206" r="4.5" fill="#A87850" />
 
                 <text x="58" y="468" fill="#201B17" fillOpacity="0.65" fontSize="11" fontFamily="monospace" letterSpacing="2">
                   SRINAGAR AIRPORT
@@ -190,7 +185,7 @@ export default function LocationSection() {
                   JADE RIVER
                 </text>
                 <text x="410" y="182" fill="#201B17" fillOpacity="0.55" fontSize="9" fontFamily="monospace" letterSpacing="1.5">
-                  RESORT · IN PAHALGAM
+                  PAHALGAM · KASHMIR
                 </text>
 
                 <text x="72" y="492" fill="#201B17" fillOpacity="0.45" fontSize="9" fontFamily="monospace" letterSpacing="1.5">
@@ -211,18 +206,23 @@ export default function LocationSection() {
                   <span className="block h-2 w-2 bg-copper" />
                 </span>
               </div>
-            </div>
+            </motion.div>
 
             <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3">
               {attractions.map((a, i) => (
                 <div
-                  key={a}
+                  key={a.name}
                   className="flex items-baseline gap-3 border-b border-line pb-3"
                   data-reveal
                   style={{ ["--reveal-delay" as string]: `${i * 60}ms` }}
                 >
                   <span className="num text-ink/65">0{i + 1}</span>
-                  <span className="text-[0.92rem]">{a}</span>
+                  <span className="flex flex-col gap-0.5">
+                    <span className="text-[0.92rem]">{a.name}</span>
+                    <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-ink/65">
+                      {a.note}
+                    </span>
+                  </span>
                 </div>
               ))}
             </div>

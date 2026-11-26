@@ -62,14 +62,6 @@ export const room = defineType({
       validation: (rule) => rule.max(30),
     }),
     defineField({
-      name: "price",
-      title: "Nightly rate (INR)",
-      type: "number",
-      group: "content",
-      description: "Base rate in rupees, no commas — e.g. 6000.",
-      validation: (rule) => rule.required().min(0),
-    }),
-    defineField({
       name: "description",
       title: "Short description",
       type: "text",
@@ -191,15 +183,14 @@ export const room = defineType({
     select: {
       title: "name",
       units: "units",
-      price: "price",
       media: "mainImage",
       active: "active",
     },
-    prepare({ title, units, price, media, active }) {
-      const priceLabel = typeof price === "number" ? `₹${price.toLocaleString("en-IN")}` : "no rate";
+    prepare({ title, units, media, active }) {
+      const count = units ?? 1;
       return {
         title: `${active === false ? "✕ " : ""}${title || "Untitled room"}`,
-        subtitle: `${units ?? 1} × ${priceLabel} / night`,
+        subtitle: `${count} ${count === 1 ? "room" : "rooms"}`,
         media,
       };
     },
