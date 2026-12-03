@@ -71,20 +71,10 @@ export default function SiteNav() {
             aria-label="Jade River Resort — home"
             className="group flex items-center"
           >
-            <Image
-              src="/images/jade/logo-defoy.png"
-              alt="De Foy"
-              width={480}
-              height={430}
-              priority
-              className={cn(
-                "h-10 w-auto transition-[filter] duration-500 md:h-12",
-                overHero && "drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)]",
-              )}
-            />
+            <BrandLockup light={overHero} />
           </Link>
 
-          <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-8 xl:flex" aria-label="Primary">
             {nav.map((item) => {
               const active = pathname === item.href;
               return (
@@ -122,7 +112,7 @@ export default function SiteNav() {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="site-hamburger group flex h-10 w-10 flex-col items-end justify-center gap-[5px] lg:hidden"
+              className="site-hamburger group flex h-10 w-10 flex-col items-end justify-center gap-[5px] xl:hidden"
               aria-label="Open menu"
               aria-expanded={open}
             >
@@ -148,13 +138,7 @@ export default function SiteNav() {
                 onClick={() => setOpen(false)}
                 aria-label="Jade River Resort — home"
               >
-                <Image
-                  src="/images/jade/logo-defoy.png"
-                  alt="De Foy"
-                  width={480}
-                  height={430}
-                  className="h-11 w-auto brightness-0 invert"
-                />
+                <BrandLockup light invertLogo />
               </Link>
               <button
                 type="button"
@@ -229,6 +213,51 @@ export default function SiteNav() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+function BrandLockup({
+  light = false,
+  invertLogo = false,
+}: {
+  light?: boolean;
+  invertLogo?: boolean;
+}) {
+  return (
+    <span className="flex items-center gap-2.5 md:gap-3">
+      <span
+        className={cn(
+          "font-display text-[1.1rem] font-semibold leading-none tracking-[-0.04em] md:text-[1.25rem] xl:text-[1.35rem]",
+          light ? "text-paper" : "text-ink",
+        )}
+      >
+        Jade River
+      </span>
+      <span
+        className={cn(
+          "font-display text-[0.8rem] font-medium leading-none tracking-[0.02em] md:text-[0.9rem]",
+          light ? "text-paper/75" : "text-ink/55",
+        )}
+      >
+        by
+      </span>
+      <Image
+        src="/images/jade/logo-defoy.png"
+        alt="Defoy"
+        title="Defoy"
+        width={480}
+        height={430}
+        priority
+        className={cn(
+          "h-7 w-auto -translate-y-0.5 md:h-8 md:-translate-y-[3px] xl:h-10 xl:-translate-y-1",
+          invertLogo
+            ? "brightness-0 invert"
+            : light
+              ? "drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)]"
+              : "transition-[filter] duration-500",
+        )}
+      />
+    </span>
   );
 }
 
