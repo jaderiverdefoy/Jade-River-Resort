@@ -13,6 +13,8 @@ const explore = [
 const practical = [
   { label: "Location", href: "/location" },
   { label: "Policies", href: "/policies" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
   { label: "Book directly", href: "/contact" },
