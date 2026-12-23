@@ -16,10 +16,9 @@ import type { SanityImage, SanityPost, SanityPostListItem } from "@/sanity/lib/t
 const FALLBACK_IMAGE = img.aerial;
 
 /**
- * One shared background image behind the title of every blog article — the
- * "Article hero image" role is now a single site-wide image rather than a
- * different photo per post. The featured (tile) image remains per-post and is
- * shown as the first image inside the article.
+ * Default for the optional "Background OG image" field. When an editor does
+ * not upload a background/OG image for a post, this shared site image is used
+ * automatically behind the article title and for social previews.
  */
 export const ARTICLE_HERO_IMAGE = img.hero;
 export const ARTICLE_HERO_IMAGE_ALT =
@@ -46,7 +45,7 @@ export type BlogPost = {
   read: string;
   image: string;
   imageAlt: string;
-  /** Shared full-width background behind the article title on every post. */
+  /** Background/OG image, falling back to ARTICLE_HERO_IMAGE when left empty. */
   heroImage: string;
   heroImageAlt: string;
   /** Legacy paragraph array for the static fallback posts. */
@@ -117,9 +116,13 @@ function imageUrl(image?: SanityImage | null, width = 1200) {
 function mapSanityPost(post: SanityPostListItem | SanityPost): BlogPost {
   const full = post as SanityPost;
 
-  // The featured (tile) image is the first image shown inside the article.
-  // If the body already opens with an image, swap that block's asset for the
-  // cover asset; otherwise prepend the cover image above the body.
+  // The "Background OG image" is optional: use the uploaded photo if present,
+  // otherwise fall back to the shared default automatically.
+  const hero = full.heroImage?.asset ? full.heroImage : null;
+
+  // The "Featured image" is both the blog tile and the first image inside the
+  // article. If the body already opens with an image, swap that block's asset
+  // for the featured asset; otherwise prepend the featured image above the body.
   const featuredBlock = post.mainImage?.asset
     ? {
         _type: "image",
@@ -150,8 +153,8 @@ function mapSanityPost(post: SanityPostListItem | SanityPost): BlogPost {
     read: normaliseRead(post.readTime),
     image: imageUrl(post.mainImage),
     imageAlt: post.mainImage?.alt || post.title,
-    heroImage: ARTICLE_HERO_IMAGE,
-    heroImageAlt: ARTICLE_HERO_IMAGE_ALT,
+    heroImage: hero ? imageUrl(hero, 1400) : ARTICLE_HERO_IMAGE,
+    heroImageAlt: hero?.alt || ARTICLE_HERO_IMAGE_ALT,
     body: null,
     portableBody,
     author: post.author?.name,

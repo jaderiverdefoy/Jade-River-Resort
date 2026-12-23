@@ -53,10 +53,12 @@ export const post = defineType({
     }),
     defineField({
       name: "mainImage",
-      title: "Cover image",
+      title: "Featured image",
       type: "image",
       group: "content",
       options: { hotspot: true },
+      description:
+        "Used as the blog tile image and automatically shown as the first image inside the article.",
       fields: [
         defineField({
           name: "alt",
@@ -68,18 +70,18 @@ export const post = defineType({
     }),
     defineField({
       name: "heroImage",
-      title: "Article hero image",
+      title: "Background OG image",
       type: "image",
       group: "content",
       options: { hotspot: true },
       description:
-        "Legacy field — every blog article now shares one site-wide background image behind its title. The Cover image above is used for the blog tile and as the first image in the article.",
+        "Optional. Full-width background behind the article title and the social/OG image. Leave empty and the site's default background image is added automatically.",
       fields: [
         defineField({
           name: "alt",
           title: "Alt text",
           type: "string",
-          description: "Describe the photo if it differs from the cover image.",
+          description: "Describe the photo if you upload one.",
         }),
       ],
     }),
