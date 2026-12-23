@@ -40,7 +40,7 @@ export default async function ContactPage() {
           <div className="flex items-end justify-between border-t border-line pt-5">
             <div>
               <p className="eyebrow text-ink/65">Direct line</p>
-              <a href={site.phoneHref} className="link-line mt-1 block font-display text-[1.5rem]">
+              <a href={site.phoneHref} className="link-line mt-1 block font-sans text-[1.25rem] font-medium">
                 {site.phone}
               </a>
             </div>
@@ -62,7 +62,7 @@ export default async function ContactPage() {
             <div className="md:sticky md:top-28 space-y-8" data-reveal="zoom" style={{ ["--reveal-delay" as string]: "100ms" }}>
               <div className="border-t border-line pt-5">
                 <p className="eyebrow text-ink/65">The resort</p>
-                <p className="mt-4 font-display text-[1.5rem] leading-tight">
+                <p className="mt-4 font-sans text-[1.15rem] font-medium leading-snug">
                   Jade River Resort
                 </p>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-ink/70">
@@ -108,7 +108,7 @@ export default async function ContactPage() {
 
               <div className="bg-forest p-6 text-paper" data-reveal="zoom">
                 <p className="eyebrow text-paper/65">Prefer to talk?</p>
-                <p className="mt-3 font-display text-[1.5rem] leading-tight">
+                <p className="mt-3 font-sans text-[1.15rem] font-medium leading-snug">
                   A direct line to the people who run the place.
                 </p>
                 <a href={site.phoneHref} className="link-line mt-4 inline-block font-mono text-[11px] tracking-[0.14em]">

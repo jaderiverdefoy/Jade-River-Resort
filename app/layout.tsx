@@ -1,32 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Inter, Fraunces } from "next/font/google";
+import { Cormorant_Garamond, Manrope, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import PreviewBridge from "@/components/PreviewBridge";
 import SiteChrome from "@/components/SiteChrome";
 import { site } from "@/lib/content";
 import { getRoomsTotal } from "@/lib/cmsContent";
 
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-cormorant",
+  weight: ["400", "600"],
+  style: ["normal", "italic"],
+});
+
 const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-manrope",
-  weight: ["500", "600", "700"],
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
   weight: ["400", "500", "600", "700"],
 });
 
-// Reserved for the oversized footer wordmark only.
-const fraunces = Fraunces({
+const plex = IBM_Plex_Sans({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-fraunces",
-  style: ["normal"],
-  axes: ["SOFT", "WONK", "opsz"],
+  variable: "--font-plex",
+  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
@@ -81,7 +80,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf8f3",
+  themeColor: "#F3F0E8",
   colorScheme: "light",
 };
 
@@ -131,7 +130,7 @@ export default async function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${manrope.variable} ${inter.variable} ${fraunces.variable}`}
+      className={`${cormorant.variable} ${manrope.variable} ${plex.variable}`}
     >
       <body>
         {/* The manual <head> block used to live here — it forced Next to stream

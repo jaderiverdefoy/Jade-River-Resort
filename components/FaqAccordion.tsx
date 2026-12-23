@@ -34,7 +34,7 @@ export default function FaqAccordion() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
-                  className={`flex-1 font-display text-[clamp(1.2rem,2vw,1.75rem)] leading-[1.2] tracking-[-0.02em] transition-colors duration-300 ${
+                  className={`flex-1 font-sans text-[1.05rem] font-medium leading-[1.45] tracking-[-0.005em] transition-colors duration-300 ${
                     isOpen ? "text-clay" : "group-hover:text-ink/70"
                   }`}
                 >

@@ -45,7 +45,7 @@ export default async function ThankYouPage() {
       <section className="shell pb-16 md:pb-24">
         <div className="grid gap-10 border-t border-line pt-8 md:grid-cols-12 md:gap-14">
           <div className="md:col-span-7">
-            <h2 className="font-display text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.1]">
+            <h2 className="font-sans text-[clamp(1.4rem,2.2vw,1.9rem)] font-semibold leading-[1.2]">
               Continue on WhatsApp while you wait.
             </h2>
             <p className="body-copy mt-5 max-w-[58ch]">

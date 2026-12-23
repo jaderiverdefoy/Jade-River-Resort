@@ -90,10 +90,10 @@ export default async function ExperiencesPage() {
                 style={{ ["--reveal-delay" as string]: "90ms" }}
               >
                 <span className="num text-ink/65">0{i + 1}</span>
-                <h3 className="font-bold mt-4 text-[clamp(2rem,3.6vw,3.5rem)] leading-[0.96]">
+                <h3 className="mt-4 font-sans text-[clamp(1.35rem,2.4vw,2rem)] font-medium leading-[1.2]">
                   {exp.title}
                 </h3>
-                <p className="mt-4 font-display text-[1.15rem] leading-snug text-ink/70">
+                <p className="mt-4 font-sans text-[1.05rem] font-medium leading-[1.55] text-ink/70">
                   {exp.subtitle}
                 </p>
                 <p className="body-copy mt-5">{exp.body}</p>

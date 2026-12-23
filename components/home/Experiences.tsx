@@ -19,7 +19,7 @@ export default function Experiences({
             </span>
             <h3
               id="experiences-heading"
-              className="font-bold mt-4 text-[clamp(2.1rem,4.5vw,4.3rem)] leading-[0.94]"
+              className="mt-4 text-[clamp(2.1rem,4.5vw,4.3rem)] leading-[1.04]"
               data-reveal
             >
               {experiences.length === 6 ? "Six" : experiences.length} ways to do nothing{" "}
@@ -47,7 +47,7 @@ export default function Experiences({
                 </span>
 
                 <div className="overflow-hidden">
-                  <h3 className="origin-left font-display text-[clamp(1.7rem,3.6vw,3.3rem)] leading-[1.02] tracking-[-0.035em] transition-all duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-3 group-hover:text-copper md:group-hover:translate-x-6">
+                  <h3 className="origin-left font-sans text-[clamp(1.2rem,2.2vw,1.85rem)] font-medium leading-[1.2] tracking-[-0.01em] transition-all duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-3 group-hover:text-copper md:group-hover:translate-x-6">
                     {exp.title}
                   </h3>
                 </div>
@@ -68,7 +68,7 @@ export default function Experiences({
                   />
                 </div>
               </div>
-              <p className="mt-2 max-w-md pl-9 font-display text-[0.98rem] leading-snug text-ink/65 transition-colors duration-300 group-hover:text-ink/65 md:hidden">
+              <p className="mt-2 max-w-md pl-9 font-sans text-[0.95rem] leading-[1.6] text-ink/65 transition-colors duration-300 group-hover:text-ink/65 md:hidden">
                 {exp.subtitle}
               </p>
             </Link>

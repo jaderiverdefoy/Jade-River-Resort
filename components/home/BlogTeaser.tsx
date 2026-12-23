@@ -16,7 +16,7 @@ export default async function BlogTeaser() {
             </span>
             <h3
               id="blog-heading"
-              className="font-bold mt-4 text-[clamp(2.1rem,4.2vw,4.1rem)] leading-[0.94]"
+              className="mt-4 text-[clamp(2.1rem,4.2vw,4.1rem)] leading-[1.04]"
               data-reveal
             >
               Notes from the <em>slow side.</em>
@@ -79,7 +79,7 @@ export default async function BlogTeaser() {
                       <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink/65">
                         {post.date} · {post.read} read
                       </p>
-                      <h3 className="mt-3 max-w-[22ch] font-display text-[clamp(1.35rem,1.9vw,2rem)] leading-[1.06] tracking-[-0.03em] transition-colors duration-500 group-hover:text-clay">
+                      <h3 className="mt-3 max-w-[22ch] font-sans text-[clamp(1.1rem,1.5vw,1.3rem)] font-medium leading-[1.3] tracking-[-0.01em] transition-colors duration-500 group-hover:text-clay">
                         {post.title}
                       </h3>
                       <p className="mt-3 max-w-[36ch] text-[0.9rem] leading-relaxed text-ink/70">
@@ -97,7 +97,7 @@ export default async function BlogTeaser() {
             ))}
           </div>
         ) : (
-          <p className="mt-12 max-w-md font-display text-[1.4rem] leading-snug text-ink/70">
+          <p className="mt-12 max-w-md font-sans text-[1.05rem] leading-[1.65] text-ink/70">
             The first notes from the property are on their way.
           </p>
         )}

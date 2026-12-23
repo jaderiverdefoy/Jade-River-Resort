@@ -63,7 +63,7 @@ export default function RoomShowcase({ rooms }: { rooms: Room[] }) {
                       {room.bestFor}
                     </span>
                   </div>
-                  <h3 className="font-bold mt-4 text-[clamp(1.9rem,3.6vw,3.3rem)] leading-[0.96]">
+                  <h3 className="mt-4 font-sans text-[clamp(1.25rem,2.2vw,1.75rem)] font-medium leading-[1.25]">
                     {room.name}
                   </h3>
                   <p className="body-copy mt-5">{room.long}</p>

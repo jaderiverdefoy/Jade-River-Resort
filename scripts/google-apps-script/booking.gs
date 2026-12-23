@@ -374,10 +374,10 @@ function emailHtml_(rows, notes, isPopup) {
     .map(function (row) {
       return (
         "<tr>" +
-        '<td style="padding:9px 20px 9px 0;border-bottom:1px solid #ece3d7;color:#8a6a4f;font:600 10px/1.5 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;vertical-align:top;white-space:nowrap">' +
+        '<td style="padding:9px 20px 9px 0;border-bottom:1px solid #d8d2c7;color:#825f36;font:600 10px/1.5 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;vertical-align:top;white-space:nowrap">' +
         escape_(row[0]) +
         "</td>" +
-        '<td style="padding:9px 0;border-bottom:1px solid #ece3d7;color:#201b17;font:14px/1.6 Arial,sans-serif;vertical-align:top">' +
+        '<td style="padding:9px 0;border-bottom:1px solid #d8d2c7;color:#393d3a;font:14px/1.6 Arial,sans-serif;vertical-align:top">' +
         escape_(row[1]) +
         "</td>" +
         "</tr>"
@@ -386,30 +386,30 @@ function emailHtml_(rows, notes, isPopup) {
     .join("");
 
   var notesBlock = notes
-    ? '<p style="margin:22px 0 6px;color:#8a6a4f;font:600 10px/1.5 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase">Notes</p>' +
-      '<p style="margin:0;padding:14px 16px;background:#f5efe6;border-left:3px solid #a87850;color:#201b17;font:14px/1.7 Arial,sans-serif;white-space:pre-wrap">' +
+    ? '<p style="margin:22px 0 6px;color:#825f36;font:600 10px/1.5 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase">Notes</p>' +
+      '<p style="margin:0;padding:14px 16px;background:#d8d2c7;border-left:3px solid #c9a45f;color:#393d3a;font:14px/1.7 Arial,sans-serif;white-space:pre-wrap">' +
       escape_(notes) +
       "</p>"
     : "";
 
   return (
-    '<div style="margin:0;padding:30px 14px;background:#f5efe6;font-family:Arial,Helvetica,sans-serif">' +
-    '<div style="max-width:640px;margin:0 auto;background:#fbf8f3;border:1px solid #e6dbcb;border-radius:10px;overflow:hidden">' +
-    '<div style="padding:24px 30px;background:#213329">' +
-    '<p style="margin:0;color:#c8d5a5;font:600 10px/1.5 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase">Jade River Resort</p>' +
-    '<h1 style="margin:7px 0 0;color:#fbf8f3;font:600 26px/1.2 Georgia,serif">New booking request</h1>' +
-    '<p style="margin:5px 0 0;color:rgba(251,248,243,.68);font:12px/1.5 Arial,sans-serif">' +
+    '<div style="margin:0;padding:30px 14px;background:#d8d2c7;font-family:Arial,Helvetica,sans-serif">' +
+    '<div style="max-width:640px;margin:0 auto;background:#f3f0e8;border:1px solid #d8d2c7;border-radius:10px;overflow:hidden">' +
+    '<div style="padding:24px 30px;background:#1a2d23">' +
+    '<p style="margin:0;color:#d3aa6c;font:600 10px/1.5 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase">Jade River Resort</p>' +
+    '<h1 style="margin:7px 0 0;color:#f3f0e8;font:600 26px/1.2 Georgia,serif">New booking request</h1>' +
+    '<p style="margin:5px 0 0;color:rgba(243,240,232,.72);font:12px/1.5 Arial,sans-serif">' +
     (isPopup ? "Reserve popup · homepage" : "Contact form · /contact") +
     "</p>" +
     "</div>" +
-    '<div style="height:3px;background:#a87850"></div>' +
+    '<div style="height:3px;background:#c9a45f"></div>' +
     '<div style="padding:26px 30px 30px">' +
     '<table role="presentation" style="width:100%;border-collapse:collapse;margin:0">' +
     table +
     "</table>" +
     notesBlock +
     "</div>" +
-    '<div style="padding:14px 30px;border-top:1px solid #e6dbcb;color:#8a8176;font:11px/1.6 Arial,sans-serif">' +
+    '<div style="padding:14px 30px;border-top:1px solid #d8d2c7;color:#6c6f6a;font:11px/1.6 Arial,sans-serif">' +
     "Sent from jaderiverresort.defoy.in · Pahalgam, Jammu &amp; Kashmir" +
     "</div>" +
     "</div>" +

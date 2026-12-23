@@ -182,7 +182,7 @@ export default function BookingForm({
 
   return (
     <form
-      className="grid gap-8 border border-walnut/30 bg-paper-2 p-5 shadow-[0_20px_55px_rgba(67,41,17,0.09)] sm:p-7 md:p-8"
+      className="grid gap-8 border border-walnut/30 bg-paper-2 p-5 shadow-[0_20px_55px_rgba(26,45,35,0.09)] sm:p-7 md:p-8"
       onSubmit={submit}
       noValidate
     >
@@ -219,7 +219,7 @@ export default function BookingForm({
                   />
                 </span>
                 <span>
-                  <span className="block font-display text-[1.1rem] leading-tight">{r.name}</span>
+                  <span className="block font-sans text-[1.05rem] font-medium leading-tight">{r.name}</span>
                   <span
                     className={`mt-0.5 block font-mono text-[9px] uppercase tracking-[0.14em] ${
                       room === r.slug ? "text-paper/65" : "text-ink/65"

@@ -8,7 +8,7 @@ export default function FloatingWhatsApp() {
       )}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="group fixed bottom-5 right-5 z-40 flex items-center gap-0 overflow-hidden rounded-full bg-forest pl-4 pr-4 text-paper shadow-[0_10px_40px_rgba(33,51,41,0.22)] transition-all duration-500 ease-[var(--ease-out-expo)] hover:gap-3 hover:pr-6 md:bottom-8 md:right-8"
+      className="group fixed bottom-5 right-5 z-40 flex items-center gap-0 overflow-hidden rounded-full bg-forest pl-4 pr-4 text-paper shadow-[0_10px_40px_rgba(26,45,35,0.22)] transition-all duration-500 ease-[var(--ease-out-expo)] hover:gap-3 hover:pr-6 md:bottom-8 md:right-8"
       aria-label="Chat with Jade River Resort on WhatsApp"
 
     >

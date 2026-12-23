@@ -55,7 +55,7 @@ export default function LocationSection() {
             </span>
             <h3
               id="location-heading"
-              className="font-bold mt-4 text-[clamp(2rem,4vw,3.9rem)] leading-[0.95]"
+              className="mt-4 text-[clamp(2rem,4vw,3.9rem)] leading-[1.04]"
               data-reveal
             >
               The road ends. The <em className="mark-sage">river</em> keeps going.
@@ -136,7 +136,7 @@ export default function LocationSection() {
                   <path
                     key={i}
                     d={`M-20 ${120 + i * 74} C 120 ${60 + i * 80}, 220 ${230 + i * 60}, 360 ${150 + i * 74} S 520 ${90 + i * 86}, 600 ${160 + i * 82}`}
-                    stroke="#201B17"
+                    stroke="#393D3A"
                     strokeOpacity={0.08}
                     strokeWidth="1"
                   />
@@ -145,14 +145,14 @@ export default function LocationSection() {
                 {/* the Lidder, running past the property */}
                 <path
                   d="M-20 476 C 110 458, 210 486, 330 456 S 500 432, 590 458"
-                  stroke="#201B17"
+                  stroke="#393D3A"
                   strokeOpacity="0.1"
                   strokeWidth="1"
                 />
 
                 <path
                   d="M70 430 C 150 395, 165 340, 250 318 S 365 285, 410 230 S 428 214, 438 206"
-                  stroke="#201B17"
+                  stroke="#393D3A"
                   strokeOpacity="0.18"
                   strokeWidth="1"
                   strokeDasharray="2 8"
@@ -160,35 +160,35 @@ export default function LocationSection() {
 
                 <motion.path
                   d="M70 430 C 150 395, 165 340, 250 318 S 365 285, 410 230 S 428 214, 438 206"
-                  stroke="#A87850"
+                  stroke="#C9A45F"
                   strokeWidth="1.6"
                   style={{ pathLength: reduce ? 1 : routeProgress }}
                 />
 
-                <circle cx="70" cy="430" r="4" fill="#201B17" />
-                <circle cx="70" cy="430" r="11" stroke="#201B17" strokeOpacity="0.2" />
+                <circle cx="70" cy="430" r="4" fill="#393D3A" />
+                <circle cx="70" cy="430" r="11" stroke="#393D3A" strokeOpacity="0.2" />
 
                 {/* Jade River: one small ring around a single point. */}
-                <circle cx="438" cy="206" r="9" stroke="#A87850" strokeOpacity="0.35" />
-                <circle cx="438" cy="206" r="4.5" fill="#A87850" />
+                <circle cx="438" cy="206" r="9" stroke="#C9A45F" strokeOpacity="0.35" />
+                <circle cx="438" cy="206" r="4.5" fill="#C9A45F" />
 
-                <text x="58" y="468" fill="#201B17" fillOpacity="0.65" fontSize="11" fontFamily="monospace" letterSpacing="2">
+                <text x="58" y="468" fill="#393D3A" fillOpacity="0.65" fontSize="11" fontFamily="IBM Plex Sans, Arial, sans-serif" letterSpacing="2">
                   SRINAGAR AIRPORT
                 </text>
-                <text x="300" y="306" fill="#201B17" fillOpacity="0.65" fontSize="11" fontFamily="monospace" letterSpacing="2">
+                <text x="300" y="306" fill="#393D3A" fillOpacity="0.65" fontSize="11" fontFamily="IBM Plex Sans, Arial, sans-serif" letterSpacing="2">
                   PAHALGAM
                 </text>
-                <text x="300" y="320" fill="#201B17" fillOpacity="0.5" fontSize="9" fontFamily="monospace" letterSpacing="1.5">
+                <text x="300" y="320" fill="#393D3A" fillOpacity="0.5" fontSize="9" fontFamily="IBM Plex Sans, Arial, sans-serif" letterSpacing="1.5">
                   2,130 M
                 </text>
-                <text x="410" y="168" fill="#A87850" fontSize="11" fontFamily="monospace" letterSpacing="2">
+                <text x="410" y="168" fill="#825F36" fontSize="11" fontFamily="IBM Plex Sans, Arial, sans-serif" letterSpacing="2">
                   JADE RIVER
                 </text>
-                <text x="410" y="182" fill="#201B17" fillOpacity="0.55" fontSize="9" fontFamily="monospace" letterSpacing="1.5">
+                <text x="410" y="182" fill="#393D3A" fillOpacity="0.55" fontSize="9" fontFamily="IBM Plex Sans, Arial, sans-serif" letterSpacing="1.5">
                   PAHALGAM · KASHMIR
                 </text>
 
-                <text x="72" y="492" fill="#201B17" fillOpacity="0.45" fontSize="9" fontFamily="monospace" letterSpacing="1.5">
+                <text x="72" y="492" fill="#393D3A" fillOpacity="0.45" fontSize="9" fontFamily="IBM Plex Sans, Arial, sans-serif" letterSpacing="1.5">
                   96 KM · 1.5–2 HRS
                 </text>
               </svg>

@@ -49,7 +49,7 @@ export default function Philosophy({ roomsTotal = 13 }: { roomsTotal?: number })
 
             <div className="mt-8 md:mt-12">
               <p
-                className="max-w-[34ch] font-display text-[clamp(1.5rem,2.7vw,2.5rem)] leading-[1.24] tracking-[-0.025em] text-warm-grey"
+                className="max-w-[52ch] font-sans text-[1.05rem] leading-[1.7] text-ink/75"
                 data-reveal="zoom"
                 style={{ ["--reveal-delay" as string]: "80ms" }}
               >

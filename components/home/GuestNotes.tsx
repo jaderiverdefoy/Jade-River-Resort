@@ -36,7 +36,7 @@ export default function GuestNotes({
             </span>
             <h3
               id="reviews-heading"
-              className="font-bold mt-4 text-[clamp(2.1rem,4.2vw,4.1rem)] leading-[0.94]"
+              className="mt-4 text-[clamp(2.1rem,4.2vw,4.1rem)] leading-[1.04]"
               data-reveal
             >
               <em className="mark-sage">Small numbers.</em> That’s the point.
@@ -56,7 +56,7 @@ export default function GuestNotes({
               data-reveal="zoom"
               style={{ ["--reveal-delay" as string]: `${i * 80}ms` }}
             >
-              <p className="font-display text-[clamp(2.2rem,3.8vw,3.8rem)] leading-none tracking-[-0.04em]">
+              <p className="font-display text-[clamp(2.2rem,3.8vw,3.8rem)] leading-[1.04] tracking-[-0.015em]">
                 <CountUp value={s.value} suffix={s.suffix} />
               </p>
               <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.18em] text-paper/65">
@@ -95,7 +95,7 @@ export default function GuestNotes({
       >
         {reviews.length === 0 ? (
           <article className="w-[min(84vw,420px)] shrink-0 border border-line bg-paper p-6 text-ink">
-            <p className="font-display text-[1.6rem] leading-[1.1]">
+            <p className="font-sans text-[1.15rem] font-medium leading-[1.3]">
               No guest notes yet.
             </p>
             <p className="mt-4 text-[0.93rem] leading-[1.7] text-ink/70">
@@ -126,7 +126,7 @@ export default function GuestNotes({
                 </span>
               </div>
               {review.title ? (
-                <h3 className="mt-6 font-display text-[1.45rem] leading-[1.1] tracking-[-0.03em] transition-colors duration-500 group-hover:text-clay">
+                <h3 className="mt-6 font-sans text-[1.15rem] font-medium leading-[1.3] tracking-[-0.01em] transition-colors duration-500 group-hover:text-clay">
                   {review.title}
                 </h3>
               ) : null}

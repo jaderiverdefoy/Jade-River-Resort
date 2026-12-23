@@ -1,29 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  /* Jade River Resort — brand palette */
-  --color-paper: #fbf8f3; /* Warm Ivory */
-  --color-paper-2: #f5efe6; /* Soft Sand */
-  --color-forest: #213329; /* Forest Green */
-  --color-walnut: #432911; /* Deep Walnut */
-  --color-walnut-brown: #603020; /* Walnut Brown */
-  --color-copper: #a87850; /* Muted Copper */
-  --color-charcoal: #201b17; /* Charcoal */
-  --color-warm-grey: #8b8176; /* Warm Grey */
+  /*
+   * Defoy Official Brand System v2.0 (December 2026)
+   * Linen creates calm. Warm Forest gives structure. Bronze-Gold signs the brand.
+   * Sage carries nature. Kashmir provides the soul.
+   */
+  --color-linen: #f3f0e8; /* Linen Ivory — primary canvas */
+  --color-stone: #d8d2c7; /* River Stone — soft neutral surfaces */
+  --color-forest: #1a2d23; /* Defoy Warm Forest — primary identity / dark field */
+  --color-bronze: #c9a45f; /* Golden Bronze Accent — backgrounds / highlights */
+  --color-bronze-logo: #b08a57; /* Flat logo bronze — never gradiented */
+  --color-bronze-bright: #d3aa6c; /* Bronze type on Warm Forest (AA 6.74:1) */
+  --color-bronze-deep: #825f36; /* Bronze type on Linen (AA 5.07:1) */
+  --color-sage: #8e9a91; /* Valley Sage — nature accent / backgrounds only */
+  --color-soft-charcoal: #393d3a; /* Soft Charcoal — body text / utility */
 
-  /* semantic aliases kept for existing utility classes */
-  --color-ink: #201b17;
-  --color-clay: #a87850;
+  /* Semantic aliases mapped onto the official palette */
+  --color-paper: #f3f0e8;
+  --color-paper-2: #d8d2c7;
+  --color-walnut: #825f36; /* Deep bronze button fills (Linen text = AA) */
+  --color-walnut-brown: #1a2d23; /* Warm Forest hover state */
+  --color-copper: #c9a45f;
+  --color-charcoal: #393d3a;
+  --color-warm-grey: #6c6f6a;
+  --color-ink: #393d3a;
+  --color-clay: #825f36;
 
-  --color-line: rgba(96, 48, 32, 0.18);
-  --color-line-light: rgba(251, 248, 243, 0.18);
+  --color-line: rgba(57, 61, 58, 0.18);
+  --color-line-light: rgba(243, 240, 232, 0.2);
 
-  /* Manrope carries display; Inter carries body, UI and labels.
-     Fraunces is retained only for the footer wordmark. */
-  --font-display: var(--font-manrope), Arial, sans-serif;
-  --font-sans: var(--font-inter), Arial, sans-serif;
-  --font-mono: var(--font-inter), Arial, sans-serif;
-  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  /* Cormorant Garamond carries editorial headlines (10–15% of visible words);
+     Manrope carries body, navigation and booking flows; IBM Plex Sans Bold
+     carries numbers and operational data. */
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-plex), Arial, Helvetica, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quint: cubic-bezier(0.86, 0, 0.07, 1);
@@ -52,27 +65,29 @@
     background: var(--color-paper);
     color: var(--color-charcoal);
     font-family: var(--font-sans);
+    font-size: 1rem; /* 16 px digital minimum */
+    font-weight: 400;
+    line-height: 1.5;
     font-feature-settings: "kern" 1, "liga" 1;
     overflow-x: clip;
   }
 
   ::selection {
-    background: var(--color-copper);
-    color: var(--color-paper);
+    background: var(--color-bronze);
+    color: var(--color-forest);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-copper);
+    outline: 2px solid var(--color-bronze-deep);
     outline-offset: 4px;
   }
 
   h1,
   h2 {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 0.94;
-    /* Fill each line before wrapping — the user wants line 1 as long as possible. */
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.06;
     text-wrap: wrap;
   }
 
@@ -83,9 +98,9 @@
    */
   h3 {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 0.98;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
     text-wrap: wrap;
   }
 
@@ -112,12 +127,12 @@
   }
 
   .eyebrow {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: 0.68rem;
-    letter-spacing: 0.18em;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.6875rem; /* 11 / 16 label */
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    line-height: 1.4;
+    line-height: 1.45;
   }
 
   .lede {
@@ -127,9 +142,11 @@
   }
 
   .body-copy {
-    font-size: clamp(0.97rem, 1.05vw, 1.08rem);
-    line-height: 1.7;
-    color: color-mix(in srgb, var(--color-charcoal) 78%, transparent);
+    font-family: var(--font-sans);
+    font-size: 1rem; /* 16 / 26, minimum 145% */
+    line-height: 1.625;
+    max-width: 70ch;
+    color: var(--color-charcoal);
   }
 
   .rule {
@@ -178,10 +195,10 @@
     background: var(--color-forest);
     color: var(--color-paper);
     padding: 1.05rem 1.65rem;
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
     text-transform: none;
     isolation: isolate;
     transition:
@@ -244,10 +261,10 @@
   }
 
   .num {
-    font-family: var(--font-mono);
-    font-weight: 600;
+    font-family: var(--font-mono); /* IBM Plex Sans Bold for numbers/data */
+    font-weight: 700;
     font-size: 0.68rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     font-variant-numeric: tabular-nums;
     color: color-mix(in srgb, var(--color-charcoal) 70%, transparent);
   }

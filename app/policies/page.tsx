@@ -87,7 +87,7 @@ export default function PoliciesPage() {
                   style={{ ["--reveal-delay" as string]: `${(i % 3) * 70}ms` }}
                 >
                   <div className="flex items-baseline justify-between gap-6">
-                    <h3 className="font-bold text-[clamp(1.9rem,3.4vw,3.2rem)] leading-none">
+                    <h3 className="font-sans text-[clamp(1.15rem,1.8vw,1.5rem)] font-medium leading-[1.3]">
                       {section.title}
                     </h3>
                     <span className="num text-ink/65">0{i + 1}</span>

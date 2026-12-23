@@ -113,7 +113,7 @@ export default async function RoomPage({
               style={{ ["--reveal-delay" as string]: "140ms" }}
             >
               <div>
-                <h2 className="font-display text-[1.5rem]">Inside the {room.name}</h2>
+                <h2 className="font-sans text-[1.25rem] font-semibold">Inside the {room.name}</h2>
                 <ul className="mt-5 space-y-3">
                   {room.amenities.map((a) => (
                     <li key={a} className="flex items-baseline gap-3 border-b border-line pb-2.5 text-[0.93rem]">
@@ -124,7 +124,7 @@ export default async function RoomPage({
                 </ul>
               </div>
               <div>
-                <h3 className="font-bold font-display text-[1.5rem]">Good to know — {room.short}</h3>
+                <h3 className="font-sans text-[1.25rem] font-semibold">Good to know — {room.short}</h3>
                 <dl className="mt-5 space-y-4">
                   {[
                     ["Check-in", "2:00 PM"],
@@ -152,7 +152,7 @@ export default async function RoomPage({
               style={{ ["--reveal-delay" as string]: "120ms" }}
             >
               <p className="eyebrow text-ink/65">Reserve directly</p>
-              <p className="mt-4 font-display text-[1.7rem] leading-tight">{room.count}</p>
+              <p className="mt-4 font-sans text-[1.3rem] font-medium leading-tight">{room.count}</p>
               <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-ink/65">
                 Direct booking only
               </p>
@@ -239,7 +239,7 @@ export default async function RoomPage({
                 </div>
                 <div className="flex-1">
                   <p className="eyebrow text-ink/65">{other.count}</p>
-                  <h3 className="mt-2 font-display text-[1.6rem] leading-tight transition-colors group-hover:text-clay">
+                  <h3 className="mt-2 font-sans text-[1.15rem] font-medium leading-tight transition-colors group-hover:text-clay">
                     {other.name}
                   </h3>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/65">

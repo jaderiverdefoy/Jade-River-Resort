@@ -48,7 +48,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       <BackToTop />
       {!isHome && (
         <BackToHome
-          className="fixed bottom-5 left-5 z-40 rounded-full bg-paper/90 px-4 py-3 text-[9px] shadow-[0_10px_40px_rgba(33,51,41,0.18)] backdrop-blur transition-transform hover:-translate-y-0.5 md:bottom-8 md:left-8"
+          className="fixed bottom-5 left-5 z-40 rounded-full bg-paper/90 px-4 py-3 text-[9px] shadow-[0_10px_40px_rgba(26,45,35,0.18)] backdrop-blur transition-transform hover:-translate-y-0.5 md:bottom-8 md:left-8"
         />
       )}
     </>

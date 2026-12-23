@@ -161,28 +161,42 @@ export default async function PostPage({
             {post.portableBody ? (
               <PostBody value={post.portableBody} />
             ) : (
-              post.body?.map((para, i) => (
-                <div key={i}>
-                  <p
-                    className={`text-[1.05rem] leading-[1.85] text-ink/75 ${
-                      i === 0 ? "dropcap" : "mt-6"
-                    }`}
-                    data-reveal
-                  >
-                    {para}
-                  </p>
-                  {i === 1 && post.quote ? (
-                    <blockquote
-                      className="my-12 border-l border-clay pl-6 md:pl-8"
+              <>
+                <figure className="my-10 overflow-hidden" data-reveal="zoom">
+                  <Image
+                    src={post.image}
+                    alt={post.imageAlt}
+                    title={post.imageAlt}
+                    width={1600}
+                    height={900}
+                    sizes="(min-width: 768px) 68ch, 100vw"
+                    className="reveal-media h-auto w-full object-cover"
+                    priority
+                  />
+                </figure>
+                {post.body?.map((para, i) => (
+                  <div key={i}>
+                    <p
+                      className={`text-[1.05rem] leading-[1.85] text-ink/75 ${
+                        i === 0 ? "dropcap" : "mt-6"
+                      }`}
                       data-reveal
                     >
-                      <p className="font-display text-[clamp(1.5rem,2.6vw,2.4rem)] leading-[1.2] tracking-[-0.03em] text-ink">
-                        “{post.quote}”
-                      </p>
-                    </blockquote>
-                  ) : null}
-                </div>
-              ))
+                      {para}
+                    </p>
+                    {i === 1 && post.quote ? (
+                      <blockquote
+                        className="my-12 border-l border-clay pl-6 md:pl-8"
+                        data-reveal
+                      >
+                        <p className="font-display font-normal italic text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.28] tracking-[-0.015em] text-ink">
+                          “{post.quote}”
+                        </p>
+                      </blockquote>
+                    ) : null}
+                  </div>
+                ))}
+              </>
             )}
 
             <div className="mt-14 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-6">
@@ -209,7 +223,7 @@ export default async function PostPage({
                 href={`/post/${next.slug}`}
                 className="group mt-4 flex items-end justify-between gap-6"
               >
-                <p className="max-w-[18ch] font-display text-[clamp(1.6rem,3.3vw,3.2rem)] leading-[0.98] transition-colors duration-500 group-hover:text-clay">
+                <p className="max-w-[18ch] font-display text-[clamp(1.6rem,3.3vw,3.2rem)] leading-[1.04] transition-colors duration-500 group-hover:text-clay">
                   {next.title}
                 </p>
                 <span className="mb-2 text-3xl">

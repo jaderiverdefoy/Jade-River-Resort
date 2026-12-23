@@ -58,7 +58,7 @@ export default function RoomHero({ room }: { room: Room }) {
             <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink/65">
               Direct booking
             </p>
-            <p className="mt-1 font-display text-[1.4rem] leading-none">
+            <p className="mt-1 font-sans text-[1.25rem] font-medium leading-tight">
               {room.count}
             </p>
           </motion.div>

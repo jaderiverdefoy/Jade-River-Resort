@@ -82,7 +82,7 @@ export default function FilmSection() {
         <div className="relative z-10 flex w-full flex-col gap-6 p-[clamp(1.15rem,4.2vw,5rem)] pb-10 md:flex-row md:items-end md:justify-between">
           <h3
             id="film-heading"
-            className="font-bold max-w-[13ch] text-[clamp(2.1rem,4.3vw,4.1rem)] leading-[0.94] text-paper"
+            className="max-w-[13ch] text-[clamp(2.1rem,4.3vw,4.1rem)] leading-[1.04] text-paper"
             data-reveal
           >
             The property, <em className="text-paper/70">in motion.</em>
@@ -126,7 +126,7 @@ export default function FilmSection() {
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             >
               <span className="eyebrow text-ink/65">A note from the property</span>
-              <p className="mt-5 font-display text-[clamp(1.8rem,3.6vw,3rem)] leading-[1.02] tracking-[-0.04em]">
+              <p className="mt-5 font-display text-[clamp(1.8rem,3.6vw,3rem)] leading-[1.06] tracking-[-0.015em]">
                 The film is still in the <em>cutting room.</em>
               </p>
               <p className="mt-5 max-w-lg text-[0.95rem] leading-[1.7] text-ink/70">

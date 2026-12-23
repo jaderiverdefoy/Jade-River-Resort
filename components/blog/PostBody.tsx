@@ -22,7 +22,7 @@ const components: PortableTextComponents = {
     ),
     h2: ({ children }) => (
       <h3
-        className="mt-14 font-display text-[clamp(1.8rem,3.2vw,2.8rem)] leading-[1.05] tracking-[-0.03em]"
+        className="mt-14 font-sans text-[1.25rem] font-semibold leading-[1.3] tracking-[-0.01em]"
         data-reveal
       >
         {children}
@@ -30,7 +30,7 @@ const components: PortableTextComponents = {
     ),
     h3: ({ children }) => (
       <h3
-        className="mt-10 font-display text-[clamp(1.4rem,2.2vw,2rem)] leading-[1.1] tracking-[-0.02em]"
+        className="mt-10 font-sans text-[1.1rem] font-semibold leading-[1.35] tracking-[-0.005em]"
         data-reveal
       >
         {children}
@@ -38,7 +38,7 @@ const components: PortableTextComponents = {
     ),
     blockquote: ({ children }) => (
       <blockquote
-        className="my-12 border-l border-copper pl-6 font-display text-[clamp(1.5rem,2.6vw,2.4rem)] leading-[1.2] tracking-[-0.03em] md:pl-8"
+        className="my-12 border-l border-copper pl-6 font-display font-normal italic text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.28] tracking-[-0.015em] md:pl-8"
         data-reveal
       >
         {children}

@@ -98,7 +98,7 @@ export default async function BlogPage() {
                     <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink/65">
                       {post.category} · {post.date}
                     </p>
-                    <h3 className="mt-3 font-display font-bold text-[clamp(1.3rem,1.85vw,1.65rem)] leading-[1.14] transition-colors duration-500 group-hover:text-clay">
+                    <h3 className="mt-3 font-sans text-[clamp(1.1rem,1.5vw,1.3rem)] font-medium leading-[1.3] transition-colors duration-500 group-hover:text-clay">
                       {post.title}
                     </h3>
                     <p className="mt-3 line-clamp-3 text-[0.92rem] leading-relaxed text-ink/70">

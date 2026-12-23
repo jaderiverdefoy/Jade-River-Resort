@@ -16,7 +16,7 @@ export default function ClosingCTA({ roomsTotal = 13 }: { roomsTotal?: number })
             </span>
             <h3
               id="cta-heading"
-              className="font-bold mt-5 text-[clamp(2.7rem,8vw,7.6rem)] leading-[0.86] tracking-[-0.05em]"
+              className="mt-5 text-[clamp(2.7rem,8vw,7.6rem)] leading-[1.04] tracking-[-0.015em]"
               data-reveal
             >
               Come
@@ -48,7 +48,7 @@ export default function ClosingCTA({ roomsTotal = 13 }: { roomsTotal?: number })
 
               <a
                 href={site.phoneHref}
-                className="link-line font-display text-[1.3rem] text-ink"
+                className="link-line font-sans text-[1rem] font-medium text-ink"
               >
                 {site.phone}
               </a>

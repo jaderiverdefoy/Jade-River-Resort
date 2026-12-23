@@ -53,7 +53,7 @@ function RoomCard({ room, index }: { room: Room; index: number }) {
           <div>
             <div className="flex items-baseline gap-3">
               <span className="num text-paper/65">0{index + 1}</span>
-              <h3 className="font-display text-[clamp(1.3rem,1.9vw,1.8rem)] leading-none text-paper">
+              <h3 className="font-sans text-[clamp(1.15rem,1.6vw,1.35rem)] font-medium leading-snug text-paper">
                 {room.name}
               </h3>
             </div>
@@ -166,7 +166,7 @@ export default function RoomsRail({
               </span>
               <h3
                 id="stay-heading"
-                className="font-bold mt-3 text-[clamp(2rem,3.4vw,3.4rem)] leading-[0.95] text-paper"
+                className="mt-3 text-[clamp(2rem,3.4vw,3.4rem)] leading-[1.04] text-paper"
                 data-reveal
                 style={{ ["--reveal-delay" as string]: "70ms" }}
               >
@@ -195,7 +195,7 @@ export default function RoomsRail({
               className="flex h-full items-center gap-[clamp(1.5rem,3vw,3rem)] pl-[clamp(1.15rem,4.2vw,5rem)] pr-[12vw] will-change-transform"
             >
               <div className="w-[26vw] shrink-0 self-start pt-[6vh]">
-                <p className="font-display text-[clamp(2.2rem,3.7vw,3.7rem)] leading-[0.98] tracking-[-0.04em] text-paper/90">
+                <p className="font-display text-[clamp(2.2rem,3.7vw,3.7rem)] leading-[1.04] tracking-[-0.015em] text-paper/90">
                   {numberWord(roomsTotal)}
                   <br />
                   rooms.

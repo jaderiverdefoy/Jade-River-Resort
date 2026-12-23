@@ -73,7 +73,7 @@ export const post = defineType({
       group: "content",
       options: { hotspot: true },
       description:
-        "Full-width image behind the article title. Use a different photo from the cover image so the blog card and the article hero never look identical. Leave empty to show no photo at all — the title then sits on a plain dark band, so nothing is picked automatically.",
+        "Legacy field — every blog article now shares one site-wide background image behind its title. The Cover image above is used for the blog tile and as the first image in the article.",
       fields: [
         defineField({
           name: "alt",

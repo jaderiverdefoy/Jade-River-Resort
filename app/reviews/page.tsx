@@ -122,7 +122,7 @@ export default async function ReviewsPage() {
                     </span>
                   </div>
                   {review.title ? (
-                    <h3 className="font-bold mt-5 font-display text-[clamp(1.5rem,2.2vw,2.1rem)] leading-[1.05] tracking-[-0.03em] transition-colors duration-500 group-hover:text-clay">
+                    <h3 className="mt-5 font-sans text-[clamp(1.15rem,1.7vw,1.4rem)] font-medium leading-[1.3] tracking-[-0.01em] transition-colors duration-500 group-hover:text-clay">
                       {review.title}
                     </h3>
                   ) : null}

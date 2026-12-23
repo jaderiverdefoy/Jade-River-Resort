@@ -41,7 +41,7 @@ export default async function RoomsPage() {
           <div className="flex items-end justify-between border-t border-line pt-5">
             <div>
               <p className="eyebrow text-ink/65">Rooms</p>
-              <p className="mt-1 font-display text-[1.15rem] leading-tight">
+              <p className="mt-1 font-sans text-[1.05rem] font-medium leading-snug">
                 {total} rooms · direct booking
               </p>
             </div>

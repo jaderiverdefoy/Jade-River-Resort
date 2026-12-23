@@ -112,7 +112,7 @@ export default function LegalPage({
                 style={{ ["--reveal-delay" as string]: `${(i % 3) * 70}ms` }}
               >
                 <div className="flex items-baseline justify-between gap-6">
-                  <h2 className="text-[clamp(1.9rem,3.4vw,3.2rem)] leading-none">
+                  <h2 className="font-sans text-[clamp(1.15rem,1.8vw,1.5rem)] font-medium leading-[1.3]">
                     {section.title}
                   </h2>
                   <span className="num shrink-0 text-ink/65">
@@ -151,7 +151,7 @@ export default function LegalPage({
               data-reveal="zoom"
             >
               <div className="flex items-baseline justify-between gap-6">
-                <h2 className="text-[clamp(1.9rem,3.4vw,3.2rem)] leading-none">
+                <h2 className="font-sans text-[clamp(1.15rem,1.8vw,1.5rem)] font-medium leading-[1.3]">
                   Contact us
                 </h2>
                 <span className="num shrink-0 text-ink/65">

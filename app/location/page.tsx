@@ -74,7 +74,7 @@ export default function LocationPage() {
             <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink/65">
               Jade River Resort
             </p>
-            <p className="mt-1 font-display text-[1.1rem] leading-none">Pahalgam, Kashmir</p>
+            <p className="mt-1 font-sans text-[1rem] font-medium leading-snug">Pahalgam, Kashmir</p>
           </div>
         </div>
       </section>
@@ -137,7 +137,7 @@ export default function LocationPage() {
                   <div className="flex items-baseline gap-5">
                     <span className="num text-ink/65">0{i + 1}</span>
                     <div>
-                      <p className="font-display text-[clamp(1.3rem,2.2vw,1.9rem)] leading-tight transition-colors duration-500 group-hover:text-clay">
+                      <p className="font-sans text-[clamp(1.1rem,1.7vw,1.4rem)] font-medium leading-snug transition-colors duration-500 group-hover:text-clay">
                         {n.name}
                       </p>
                       <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-ink/65">

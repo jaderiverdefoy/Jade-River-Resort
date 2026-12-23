@@ -219,7 +219,7 @@ export default function BookingPopup() {
 
         <div className="px-5 pb-6 pt-6 sm:px-7">
           <p className="eyebrow text-ink/65">Book direct</p>
-          <h2 className="mt-1 font-display text-[clamp(1.3rem,2.2vw,1.6rem)] font-bold leading-[1.05] tracking-[-0.03em]">
+          <h2 className="mt-1 font-sans text-[clamp(1.25rem,2vw,1.5rem)] font-semibold leading-[1.15] tracking-[-0.015em]">
             Book your stay.
           </h2>
 

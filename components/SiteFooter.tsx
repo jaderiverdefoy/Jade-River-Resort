@@ -28,8 +28,9 @@ export default function SiteFooter() {
           <div className="md:col-span-6" data-reveal>
             <div className="flex items-center gap-3">
               <span className="eyebrow text-paper/80">Jade River Resort by</span>
+              {/* 01 Principal: Bronze-Gold (#B08A57) on Warm Forest */}
               <Image
-                src="/images/jade/logo-defoy.png"
+                src="/images/jade/logo-defoy-bronze.png"
                 alt="Defoy"
                 title="Defoy"
                 width={480}
@@ -37,7 +38,7 @@ export default function SiteFooter() {
                 className="h-8 w-auto -translate-y-1 md:h-9"
               />
             </div>
-            <p className="mt-6 max-w-[20ch] font-display text-[clamp(2rem,3.9vw,3.7rem)] leading-[0.98] tracking-[-0.04em]">
+            <p className="mt-6 max-w-[20ch] font-display text-[clamp(2rem,3.9vw,3.7rem)] leading-[1.04] tracking-[-0.015em]">
               Life, slowed by the <em>river.</em>
             </p>
             <p className="mt-8 max-w-sm font-mono text-[11px] uppercase leading-[2.1] tracking-[0.16em] text-paper/65">
@@ -126,8 +127,8 @@ export default function SiteFooter() {
         style={{ marginBottom: "-0.16em" }}
       >
         <p
-          className="whitespace-nowrap text-center font-serif text-[clamp(5rem,18.5vw,19rem)] leading-[0.8] tracking-[-0.055em]"
-          style={{ color: "transparent", WebkitTextStroke: "1px rgba(251,248,243,0.18)" }}
+          className="whitespace-nowrap text-center font-serif text-[clamp(5rem,18.5vw,19rem)] leading-[0.95] tracking-[-0.02em]"
+          style={{ color: "transparent", WebkitTextStroke: "1px rgba(243,240,232,0.22)" }}
         >
           Jade River
         </p>

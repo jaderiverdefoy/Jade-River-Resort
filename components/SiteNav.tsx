@@ -82,11 +82,11 @@ export default function SiteNav() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "site-nav-link link-line font-mono text-[11px] uppercase tracking-[0.18em] transition-colors",
+                    "site-nav-link link-line font-sans font-semibold text-[11px] uppercase tracking-[0.16em] transition-colors",
                     active
                       ? overHero
-                        ? "text-clay"
-                        : "text-walnut"
+                        ? "text-bronze-bright"
+                        : "text-bronze-deep"
                       : overHero
                         ? "text-paper/90 hover:text-paper"
                         : "text-ink/65 hover:text-ink",
@@ -172,7 +172,7 @@ export default function SiteNav() {
                           onClick={() => setOpen(false)}
                           className="group flex items-baseline justify-between py-[clamp(0.7rem,2vw,1.1rem)]"
                         >
-                          <span className="font-display text-[clamp(2rem,6vw,3.3rem)] leading-[1.05] tracking-[-0.04em] transition-colors group-hover:text-clay">
+                          <span className="font-sans text-[clamp(1.35rem,3.6vw,2rem)] font-medium leading-[1.2] tracking-[-0.015em] transition-colors group-hover:text-bronze-bright">
                             {item.label}
                           </span>
                           <span className="font-mono text-[10px] tracking-[0.2em] text-paper/65">
@@ -199,7 +199,7 @@ export default function SiteNav() {
                 <div className="text-right">
                   <a
                     href={`https://wa.me/${site.whatsapp}`}
-                    className="link-line font-display text-xl text-paper"
+                    className="link-line font-sans text-[1rem] font-medium text-paper"
                   >
                     {site.phone}
                   </a>
@@ -242,20 +242,17 @@ function BrandLockup({
         by
       </span>
       <Image
-        src="/images/jade/logo-defoy.png"
+        src={
+          invertLogo || light
+            ? "/images/jade/logo-defoy-white.png" /* 04 White on dark field */
+            : "/images/jade/logo-defoy-forest.png" /* 02 Warm Forest on Linen */
+        }
         alt="Defoy"
         title="Defoy"
         width={480}
         height={430}
         priority
-        className={cn(
-          "h-7 w-auto -translate-y-0.5 md:h-8 md:-translate-y-[3px] xl:h-10 xl:-translate-y-1",
-          invertLogo
-            ? "brightness-0 invert"
-            : light
-              ? "drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)]"
-              : "transition-[filter] duration-500",
-        )}
+        className="h-7 w-auto -translate-y-0.5 md:h-8 md:-translate-y-[3px] xl:h-10 xl:-translate-y-1"
       />
     </span>
   );
